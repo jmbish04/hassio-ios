@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: Smart Home Hub API
+  version: 0.1.0
+  description: API for the Cloudflare-based Smart Home Hub.
+
+paths:
+  /health:
+    get:
+      summary: Health Check
+      description: Returns the health and version of the service.
+      responses:
+        '200':
+          description: Service is healthy.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  version:
+                    type: string
+                  region:
+                    type: string
+                  ts:
+                    type: number
+
+  /admin/api-keys:
+    post:
+      summary: Create API Key
+      description: Creates a new API key with specified scopes. Requires 'admin' scope.
+      security:
+        - ApiKeyAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                scopes:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: The newly created API key. This is the only time the raw key is returned.
+        '401':
+          description: Unauthorized.
+        '403':
+          description: Forbidden.
+
+  /ingest/recorder:
+    post:
+      summary: Ingest Recorder Data
+      description: Ingests a batch of recorder state events. Requires 'ingest' scope.
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: Successfully ingested the data.
+
+  /v1/chat/completions:
+    post:
+      summary: OpenAI-compatible Chat
+      description: Provides an OpenAI-compatible endpoint for chat completions. Requires 'chat' scope.
+      security:
+        - ApiKeyAuth: []
+      responses:
+        '200':
+          description: A chat completion response.
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: "API key in the format 'Bearer <key>'"

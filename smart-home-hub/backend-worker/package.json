@@ -1,0 +1,22 @@
+{
+  "name": "smart-home-hub",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler build",
+    "deploy": "wrangler publish",
+    "migrate": "wrangler d1 migrations apply smart_home_hub",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2",
+    "wrangler": "^3.80.0",
+    "vitest": "^2.0.5",
+    "@cloudflare/workers-types": "^4.20240815.0",
+    "zod": "^3.23.8",
+    "hono": "^4.5.7"
+  }
+}

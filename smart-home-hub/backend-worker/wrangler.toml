@@ -1,0 +1,53 @@
+name = "smart-home-hub"
+main = "src/index.ts"
+compatibility_date = "2025-08-12"
+node_compat = true
+workers_dev = true
+
+[durable_objects]
+bindings = [{ name = "ROOM_HUB_DO", class_name = "RoomHubDO" }]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["RoomHubDO"]
+
+[[migrations]]
+tag = "v2-rename"
+renamed_classes = [{ from = "HomeAssistantDO", to = "RoomHubDO" }]
+
+[d1_databases]
+bindings = [
+  { binding = "DB", database_name = "smart_home_hub", database_id = "41530054-ce15-460f-8f2a-b0a8a86c4c09" }
+]
+
+[kv_namespaces]
+bindings = [
+  { binding = "KV", id = "d60cb53e5f5e4eb7bf802800e0855196" }
+]
+
+[r2_buckets]
+bindings = [
+  { binding = "R2_MEDIA", bucket_name = "smart-home-media" },
+  { binding = "R2_RAW", bucket_name = "smart-home-raw" },
+  { binding = "R2_SNAP", bucket_name = "smart-home-snapshots" }
+]
+
+[ai]
+binding = "AI"
+
+[[queues.producers]]
+binding = "Q_INGEST"
+queue = "ingest-events" # Renamed for clarity
+
+[[queues.consumers]]
+queue = "ingest-events"
+max_batch_size = 50
+
+[vars]
+DEFAULT_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+ALLOWED_ORIGINS = "*"
+DIAGNOSTIC_MODE = "true"
+
+# Add in Secrets at deploy time:
+# wrangler secret put ADMIN_API_KEY
+# wrangler secret put GCP_SA  # paste full service account JSON string (for FCM)

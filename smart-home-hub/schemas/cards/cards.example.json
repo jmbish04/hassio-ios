@@ -1,0 +1,26 @@
+{
+  "schema": "cards.richchat",
+  "version": 1,
+  "turn": {
+    "id": "8e4f5e7c-8d1a-4c52-9e66-5dcb7d8b1a00",
+    "role": "assistant",
+    "content": "Energy usage for the last 24 hours.",
+    "cards": [
+      {
+        "type": "chart",
+        "title": "kWh per hour",
+        "labels": ["00:00","01:00","02:00"],
+        "series": [0.8, 1.2, 0.6],
+        "unit": "kWh"
+      },
+      {
+        "type": "actions",
+        "title": "Follow-ups",
+        "buttons": [
+          {"title":"Open Garage", "action":"ha.service", "payload":{"domain":"cover","service":"open_cover","entity_id":"cover.garage"}},
+          {"title":"Run Patrol", "action":"patrol.start", "payload":{"area":"driveway"}}
+        ]
+      }
+    ]
+  }
+}
